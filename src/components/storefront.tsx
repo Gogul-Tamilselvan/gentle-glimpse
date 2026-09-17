@@ -3,22 +3,24 @@ import { Heart, Menu, Search, ShoppingBag, UserRound, X, ArrowRight, ChevronDown
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { products, money, type Product } from "@/lib/store-data";
-import hero from "@/assets/vastra-hero.jpg";
-import story from "@/assets/vastra-story.jpg";
-import productImage1 from "@/assets/vastra-product-1.jpg";
-import productImage2 from "@/assets/vastra-product-2.jpg";
-import productImage3 from "@/assets/vastra-product-3.jpg";
-import productImage4 from "@/assets/vastra-product-4.jpg";
+import hero from "@/assets/vastra-hero-monochrome.png";
+import story from "@/assets/vastra-story-monochrome.png";
+import sareesImage from "@/assets/category-sarees.png";
+import coordsImage from "@/assets/category-coords.png";
+import festiveImage from "@/assets/category-festive.png";
+import readyToWearImage from "@/assets/category-ready-to-wear.png";
+import blousesImage from "@/assets/category-blouses.png";
+import homeImage from "@/assets/category-home.png";
 
 type CartLine = Product & { quantity: number; size: string };
 
 const categories = [
-  { label: "Sarees", image: productImage1 },
-  { label: "Co-ords", image: productImage3 },
-  { label: "Festive", image: productImage2 },
-  { label: "Ready to wear", image: productImage4 },
-  { label: "Blouses", image: productImage1 },
-  { label: "Home", image: productImage4 },
+  { label: "Sarees", image: sareesImage },
+  { label: "Co-ords", image: coordsImage },
+  { label: "Festive", image: festiveImage },
+  { label: "Ready to wear", image: readyToWearImage },
+  { label: "Blouses", image: blousesImage },
+  { label: "Home", image: homeImage },
 ];
 
 function readLocal<T>(key: string, fallback: T): T {
@@ -50,7 +52,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:h-20 sm:px-6">
         <Button variant="ghost" size="icon" aria-label="Open menu" onClick={() => setMenu(true)} className="lg:hidden"><Menu /></Button>
-        <Link to="/" className="min-w-0 font-display text-2xl font-semibold text-primary sm:text-3xl">VASTRAA<span className="text-accent-foreground">.</span></Link>
+        <Link to="/" className="min-w-0 font-display text-2xl font-semibold tracking-[0.18em] text-primary sm:text-3xl">VASTRAA.</Link>
         <nav className="hidden items-center justify-center gap-8 text-xs font-semibold uppercase lg:flex">
           <Link to="/collections" search={{ q: "" }}>New in</Link><Link to="/collections" search={{ q: "Sarees" }}>Sarees</Link><Link to="/collections" search={{ q: "Co-ords" }}>Co-ords</Link><Link to="/collections" search={{ q: "Festive" }}>Festive</Link><Link to="/about">Our story</Link>
         </nav>
@@ -83,25 +85,25 @@ function FooterList({ title, items }: {title:string;items:string[]}) { return <d
 
 export function HomePage() {
   return <StoreShell><main>
-    <section className="relative min-h-[520px] overflow-hidden sm:min-h-[650px]"><img src={hero} width={1600} height={900} alt="Two women wearing colourful handcrafted sarees" className="absolute inset-0 h-full w-full object-cover object-[65%_center]"/><div className="absolute inset-0 bg-hero-shade"/><div className="relative mx-auto flex min-h-[520px] max-w-7xl items-end px-5 pb-14 sm:min-h-[650px] sm:items-center sm:pb-0"><div className="max-w-lg text-primary-foreground"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">The festive edit</p><h1 className="font-display text-5xl leading-[0.95] sm:text-7xl">Wear your joy out loud.</h1><p className="mt-5 max-w-sm text-sm leading-6">Handwoven stories, unexpected colour, and silhouettes made for moving.</p><Button asChild className="mt-7 h-12 bg-background px-7 text-foreground hover:bg-background/90"><Link to="/collections" search={{q:"Festive"}}>Shop the edit <ArrowRight/></Link></Button></div></div></section>
+    <section className="relative min-h-[520px] overflow-hidden sm:min-h-[650px]"><img src={hero} width={1600} height={900} alt="Three women in contemporary handwoven sarees in a monochrome studio" className="absolute inset-0 h-full w-full object-cover object-center"/><div className="absolute inset-0 bg-hero-shade"/><div className="relative mx-auto flex min-h-[520px] max-w-7xl items-end px-5 pb-14 sm:min-h-[650px] sm:items-center sm:pb-0"><div className="max-w-lg text-primary-foreground"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">The festive edit</p><h1 className="font-display text-5xl font-light leading-[1.05] sm:text-7xl">Wear your joy out loud.</h1><p className="mt-5 max-w-sm text-sm leading-6">Handwoven stories, unexpected colour, and silhouettes made for moving.</p><Button asChild className="mt-7 h-12 bg-background px-7 text-foreground hover:bg-background/90"><Link to="/collections" search={{q:"Festive"}}>Shop the edit <ArrowRight/></Link></Button></div></div></section>
     <div className="border-y border-border bg-accent py-3 text-center text-[11px] font-semibold uppercase">First order? Take 10% off with code HELLOVAS</div>
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><SectionTitle eyebrow="Find your thing" title="Shop by mood"/><div className="mt-8 flex gap-5 overflow-x-auto pb-3 sm:grid sm:grid-cols-6">{categories.map(c => <Link key={c.label} to="/collections" search={{q:c.label}} className="w-28 shrink-0 text-center sm:w-auto"><img src={c.image} loading="lazy" alt="" className="mx-auto aspect-square w-full rounded-full border-2 border-accent object-cover object-top p-1"/><span className="mt-3 block text-xs font-semibold">{c.label}</span></Link>)}</div></section>
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><SectionTitle eyebrow="Find your thing" title="Shop by mood"/><div className="mt-8 flex gap-5 overflow-x-auto pb-3 sm:grid sm:grid-cols-6">{categories.map(c => <Link key={c.label} to="/collections" search={{q:c.label}} className="w-28 shrink-0 text-center sm:w-auto"><img src={c.image} loading="lazy" alt={`${c.label} editorial`} className="mx-auto aspect-square w-full rounded-full border border-border object-cover object-top grayscale transition duration-500 hover:grayscale-0"/><span className="mt-3 block text-xs font-semibold uppercase">{c.label}</span></Link>)}</div></section>
     <ProductSection title="Fresh from the studio" eyebrow="New arrivals" items={products.slice(0,4)}/>
-    <section className="relative mx-auto my-16 min-h-[360px] max-w-7xl overflow-hidden sm:min-h-[480px]"><img src={story} loading="lazy" width={1600} height={640} alt="Friends laughing in handprinted sarees" className="absolute inset-0 h-full w-full object-cover"/><div className="absolute inset-0 bg-story-shade"/><div className="relative flex min-h-[360px] items-end p-7 text-primary-foreground sm:min-h-[480px] sm:p-12"><div><p className="text-xs font-semibold uppercase">Made of many stories</p><h2 className="mt-2 max-w-xl font-display text-4xl sm:text-6xl">Designed for the perfectly imperfect life.</h2><Button asChild variant="outline" className="mt-6 border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-foreground"><Link to="/about">Meet Vastraa</Link></Button></div></div></section>
+    <section className="relative mx-auto my-16 min-h-[360px] max-w-7xl overflow-hidden sm:min-h-[480px]"><img src={story} loading="lazy" width={1600} height={640} alt="Women sharing a moment inside a handloom textile studio" className="absolute inset-0 h-full w-full object-cover"/><div className="absolute inset-0 bg-story-shade"/><div className="relative flex min-h-[360px] items-end p-7 text-primary-foreground sm:min-h-[480px] sm:p-12"><div><p className="text-xs font-semibold uppercase">Made of many stories</p><h2 className="mt-2 max-w-xl font-display text-4xl font-light sm:text-6xl">Designed for the perfectly imperfect life.</h2><Button asChild variant="outline" className="mt-6 border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-foreground"><Link to="/about">Meet Vastraa</Link></Button></div></div></section>
     <ProductSection title="Everybody’s favourites" eyebrow="Bestsellers" items={products.slice(4,8)}/>
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6"><SectionTitle eyebrow="Your size, your rules" title="Blouses that meet you where you are"/><div className="mt-8 grid grid-cols-3 gap-px bg-border sm:grid-cols-6">{["2XS","XS","S","M","L","XL+"].map((s,i) => <Link key={s} to="/collections" search={{q:"Blouses"}} className="bg-background py-7 text-center"><span className="font-display text-2xl">{s}</span><span className="mt-1 block text-[9px] uppercase text-muted-foreground">Size {i+1}</span></Link>)}</div></section>
     <section className="bg-accent py-16"><div className="mx-auto max-w-5xl px-5 text-center"><p className="text-xs font-semibold uppercase">Love notes</p><blockquote className="mt-5 font-display text-3xl leading-snug sm:text-5xl">“It felt like the saree already knew me. Soft, joyful, and not one bit precious.”</blockquote><p className="mt-5 text-xs font-semibold uppercase">— Nandita, Bengaluru</p></div></section>
   </main></StoreShell>
 }
 
-function SectionTitle({eyebrow,title}:{eyebrow:string;title:string}) { return <div className="text-center"><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p><h2 className="mt-2 font-display text-3xl sm:text-5xl">{title}</h2></div> }
+function SectionTitle({eyebrow,title}:{eyebrow:string;title:string}) { return <div className="text-center"><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p><h2 className="mt-2 font-display text-3xl font-light sm:text-5xl">{title}</h2></div> }
 function ProductSection({title,eyebrow,items}:{title:string;eyebrow:string;items:Product[]}) { return <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><SectionTitle title={title} eyebrow={eyebrow}/><div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-4 sm:gap-x-5">{items.map(p => <ProductCard key={p.slug} product={p}/>)}</div><div className="mt-10 text-center"><Button asChild variant="outline"><Link to="/collections" search={{q:""}}>View all <ArrowRight/></Link></Button></div></section> }
 
 export function ProductCard({product}:{product:Product}) {
   const [liked,setLiked] = useState(false);
   useEffect(() => setLiked(readLocal<string[]>("vastra-wishlist",[]).includes(product.slug)),[product.slug]);
   const toggle = () => { const current=readLocal<string[]>("vastra-wishlist",[]); const next=current.includes(product.slug)?current.filter(s=>s!==product.slug):[...current,product.slug]; window.localStorage.setItem("vastra-wishlist",JSON.stringify(next)); setLiked(next.includes(product.slug)); };
-  return <article className="group relative"><Link to="/product/$slug" params={{slug:product.slug}}><div className="relative overflow-hidden bg-muted"><img src={product.image} loading="lazy" width={1200} height={1200} alt={product.name} className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"/>{product.badge && <span className="absolute left-2 top-2 bg-background px-2 py-1 text-[9px] font-semibold uppercase">{product.badge}</span>}</div><h3 className="mt-3 text-sm font-medium">{product.name}</h3><p className="mt-1 text-xs text-muted-foreground">{product.fabric} · {product.color}</p><p className="mt-2 text-sm font-semibold">{money(product.price)}</p></Link><Button variant="ghost" size="icon" aria-label="Toggle wishlist" onClick={toggle} className="absolute right-1 top-1 bg-background/80"> <Heart className={liked?"fill-primary text-primary":""}/></Button></article>
+  return <article className="group relative"><Link to="/product/$slug" params={{slug:product.slug}}><div className="relative overflow-hidden bg-muted"><img src={product.image} loading="lazy" width={1200} height={1200} alt={product.name} className="aspect-[3/4] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02] group-hover:grayscale-0 sm:grayscale"/>{product.badge && <span className="absolute left-2 top-2 bg-background px-2 py-1 text-[9px] font-semibold uppercase">{product.badge}</span>}</div><h3 className="mt-3 text-sm font-medium uppercase tracking-[0.04em]">{product.name}</h3><p className="mt-1 text-xs text-muted-foreground">{product.fabric} · {product.color}</p><p className="mt-2 text-sm font-semibold">{money(product.price)}</p></Link><Button variant="ghost" size="icon" aria-label="Toggle wishlist" onClick={toggle} className="absolute right-1 top-1 bg-background/80"> <Heart className={liked?"fill-primary text-primary":""}/></Button></article>
 }
 
 export function CollectionPage({query}:{query:string}) {
