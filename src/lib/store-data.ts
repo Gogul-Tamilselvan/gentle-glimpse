@@ -12,6 +12,16 @@ import rubyBlouseImage from "@/assets/blouse-ruby-zardozi.jpg";
 import emeraldBlouseImage from "@/assets/blouse-emerald-tieback.jpg";
 import ivoryBlouseImage from "@/assets/blouse-ivory-blockprint.jpg";
 import cobaltBlouseImage from "@/assets/blouse-cobalt-silk.jpg";
+import kumudSareeImage from "@/assets/saree-kumud-lotus.jpg";
+import amraSareeImage from "@/assets/saree-amra-green.jpg";
+import jamunSareeImage from "@/assets/saree-jamun-purple.jpg";
+import nilaSareeImage from "@/assets/saree-nila-blue.jpg";
+import kesarSareeImage from "@/assets/saree-kesar-orange.jpg";
+import gulabiBlouseImage from "@/assets/blouse-gulabi-square-neck.jpg";
+import kalaBlouseImage from "@/assets/blouse-kala-back-tie.jpg";
+import surkhBlouseImage from "@/assets/blouse-surkh-puff-sleeve.jpg";
+import sunehriBlouseImage from "@/assets/blouse-sunehri-halter.jpg";
+import neelWrapBlouseImage from "@/assets/blouse-neel-wrap.jpg";
 
 export type Product = {
   slug: string;
@@ -41,6 +51,16 @@ export const products: Product[] = [
   { slug: "hariyali-tieback-blouse", name: "Hariyali Tie-back Blouse", category: "Blouses", fabric: "Handwoven silk", color: "Emerald", price: 2990, image: emeraldBlouseImage },
   { slug: "kaali-phool-blouse", name: "Kaali Phool Blouse", category: "Blouses", fabric: "Cotton silk", color: "Ivory", price: 2490, image: ivoryBlouseImage, badge: "New" },
   { slug: "neel-asymmetric-blouse", name: "Neel Asymmetric Blouse", category: "Blouses", fabric: "Silk", color: "Cobalt", price: 3190, image: cobaltBlouseImage },
+  { slug: "kumud-lotus-saree", name: "Kumud Lotus Saree", category: "Sarees", fabric: "Handwoven silk", color: "Blush", price: 4890, image: kumudSareeImage, badge: "New" },
+  { slug: "amra-linen-saree", name: "Amra Linen Saree", category: "Sarees", fabric: "Linen", color: "Leaf green", price: 3890, image: amraSareeImage },
+  { slug: "jamun-chanderi-saree", name: "Jamun Chanderi Saree", category: "Sarees", fabric: "Chanderi silk", color: "Jamun", price: 5290, image: jamunSareeImage, badge: "New" },
+  { slug: "nila-blockprint-saree", name: "Nila Blockprint Saree", category: "Sarees", fabric: "Handloom cotton", color: "Cobalt", price: 3590, image: nilaSareeImage },
+  { slug: "kesar-organza-saree", name: "Kesar Organza Saree", category: "Sarees", fabric: "Organza", color: "Saffron", price: 5490, image: kesarSareeImage, badge: "Limited" },
+  { slug: "gulabi-square-neck-blouse", name: "Gulabi Square-neck Blouse", category: "Blouses", fabric: "Raw silk", color: "Rose", price: 2790, image: gulabiBlouseImage, badge: "New" },
+  { slug: "kala-back-tie-blouse", name: "Kala Back-tie Blouse", category: "Blouses", fabric: "Silk", color: "Black", price: 2990, image: kalaBlouseImage },
+  { slug: "surkh-puff-sleeve-blouse", name: "Surkh Puff-sleeve Blouse", category: "Blouses", fabric: "Cotton silk", color: "Crimson", price: 2890, image: surkhBlouseImage, badge: "New" },
+  { slug: "sunehri-halter-blouse", name: "Sunehri Halter Blouse", category: "Blouses", fabric: "Brocade", color: "Antique gold", price: 3290, image: sunehriBlouseImage },
+  { slug: "neel-wrap-blouse", name: "Neel Wrap Blouse", category: "Blouses", fabric: "Handloom silk", color: "Midnight blue", price: 3090, image: neelWrapBlouseImage },
 ];
 
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
