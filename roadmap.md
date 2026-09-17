@@ -6,3 +6,4 @@
 - [x] Generate original editorial imagery for every shopping category
 - [x] Restyle the storefront in a black-and-white Jost design system
 - [x] Verify the refreshed storefront on desktop and mobile
+- [x] Add the earlier generated fashion images as purchasable products
