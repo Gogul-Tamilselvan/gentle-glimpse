@@ -1,7 +1,9 @@
-import product1 from "@/assets/vastra-product-1.jpg";
-import product2 from "@/assets/vastra-product-2.jpg";
-import product3 from "@/assets/vastra-product-3.jpg";
-import product4 from "@/assets/vastra-product-4.jpg";
+import sareesImage from "@/assets/category-sarees.png";
+import coordsImage from "@/assets/category-coords.png";
+import festiveImage from "@/assets/category-festive.png";
+import readyToWearImage from "@/assets/category-ready-to-wear.png";
+import blousesImage from "@/assets/category-blouses.png";
+import homeImage from "@/assets/category-home.png";
 
 export type Product = {
   slug: string;
@@ -15,14 +17,14 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { slug: "meher-banarasi-saree", name: "Meher Banarasi Saree", category: "Sarees", fabric: "Silk", color: "Berry", price: 5890, image: product1, badge: "Bestseller" },
-  { slug: "neel-handloom-saree", name: "Neel Handloom Saree", category: "Sarees", fabric: "Cotton", color: "Teal", price: 3290, image: product2, badge: "New" },
-  { slug: "genda-coord-set", name: "Genda Co-ord Set", category: "Co-ords", fabric: "Cotton", color: "Mustard", price: 2790, image: product3 },
-  { slug: "gulmohar-linen-saree", name: "Gulmohar Linen Saree", category: "Sarees", fabric: "Linen", color: "Ivory", price: 3890, image: product4, badge: "New" },
-  { slug: "nazm-festive-saree", name: "Nazm Festive Saree", category: "Festive", fabric: "Silk", color: "Berry", price: 6490, image: product1 },
-  { slug: "baadal-everyday-saree", name: "Baadal Everyday Saree", category: "Ready to wear", fabric: "Cotton", color: "Teal", price: 2990, image: product2 },
-  { slug: "haldi-day-set", name: "Haldi Day Set", category: "Co-ords", fabric: "Cotton", color: "Mustard", price: 3190, image: product3, badge: "Limited" },
-  { slug: "champa-garden-saree", name: "Champa Garden Saree", category: "Sarees", fabric: "Linen", color: "Ivory", price: 4190, image: product4 },
+  { slug: "meher-banarasi-saree", name: "Meher Banarasi Saree", category: "Sarees", fabric: "Silk", color: "Indigo", price: 5890, image: sareesImage, badge: "Bestseller" },
+  { slug: "rekha-statement-blouse", name: "Rekha Statement Blouse", category: "Blouses", fabric: "Silk", color: "Indigo", price: 3290, image: blousesImage, badge: "New" },
+  { slug: "genda-coord-set", name: "Genda Co-ord Set", category: "Co-ords", fabric: "Linen", color: "Natural", price: 2790, image: coordsImage },
+  { slug: "gulmohar-home-edit", name: "Gulmohar Home Edit", category: "Home", fabric: "Handwoven cotton", color: "Earth", price: 3890, image: homeImage, badge: "New" },
+  { slug: "nazm-festive-lehenga", name: "Nazm Festive Lehenga", category: "Festive", fabric: "Silk", color: "Charcoal", price: 6490, image: festiveImage },
+  { slug: "baadal-drape-dress", name: "Baadal Drape Dress", category: "Ready to wear", fabric: "Cotton", color: "Indigo", price: 2990, image: readyToWearImage },
+  { slug: "noor-linen-set", name: "Noor Linen Set", category: "Co-ords", fabric: "Linen", color: "Natural", price: 3190, image: coordsImage, badge: "Limited" },
+  { slug: "champa-handloom-saree", name: "Champa Handloom Saree", category: "Sarees", fabric: "Silk", color: "Indigo", price: 4190, image: sareesImage },
 ];
 
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
