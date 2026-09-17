@@ -1,0 +1,5 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { InfoPage } from "@/components/storefront";
+
+export const Route = createFileRoute("/about")({ head: () => ({ meta: [{ title: "Our Story — Vastraa" }, { name: "description", content: "Meet Vastraa and the hands behind our joyful Indian clothing." }, { property: "og:title", content: "Our Story — Vastraa" }, { property: "og:description", content: "Meet Vastraa and the hands behind our joyful Indian clothing." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: About });
+function About() { return <InfoPage title="Made of many hands" eyebrow="Our story"><p>Vastraa began with a simple thought: beautiful clothes should feel like your life, not a costume. We work in small batches with weaving, printing and stitching partners across India.</p><h2>Slow, but never sleepy</h2><p>We choose expressive colour, honest cloth and comfortable shapes. Every piece carries the marks of the people who made it—and we think that is worth celebrating.</p></InfoPage>; }

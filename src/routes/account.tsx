@@ -1,0 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { InfoPage } from "@/components/storefront";
+export const Route = createFileRoute("/account")({ head: () => ({ meta: [{ title: "Account — Vastraa" }, { name: "description", content: "View your Vastraa account and orders." }, { property: "og:title", content: "Account — Vastraa" }, { property: "og:description", content: "View your Vastraa account and orders." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Account });
+function Account(){ return <InfoPage title="Hello, you" eyebrow="Your account"><p>This coded demo keeps shopping activity on this device. Sign-in and order history can be connected when you choose a customer service.</p><h2>Your orders</h2><p>No orders yet. Your future favourites will appear here.</p></InfoPage>; }

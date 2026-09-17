@@ -5,16 +5,20 @@ import { Button } from "@/components/ui/button";
 import { products, money, type Product } from "@/lib/store-data";
 import hero from "@/assets/vastra-hero.jpg";
 import story from "@/assets/vastra-story.jpg";
+import productImage1 from "@/assets/vastra-product-1.jpg";
+import productImage2 from "@/assets/vastra-product-2.jpg";
+import productImage3 from "@/assets/vastra-product-3.jpg";
+import productImage4 from "@/assets/vastra-product-4.jpg";
 
 type CartLine = Product & { quantity: number; size: string };
 
 const categories = [
-  { label: "Sarees", image: products[0].image },
-  { label: "Co-ords", image: products[2].image },
-  { label: "Festive", image: products[1].image },
-  { label: "Ready to wear", image: products[3].image },
-  { label: "Blouses", image: products[0].image },
-  { label: "Home", image: products[3].image },
+  { label: "Sarees", image: productImage1 },
+  { label: "Co-ords", image: productImage3 },
+  { label: "Festive", image: productImage2 },
+  { label: "Ready to wear", image: productImage4 },
+  { label: "Blouses", image: productImage1 },
+  { label: "Home", image: productImage4 },
 ];
 
 function readLocal<T>(key: string, fallback: T): T {
@@ -102,7 +106,8 @@ export function CollectionPage({query}:{query:string}) {
 }
 
 export function ProductPage({slug}:{slug:string}) {
- const product=products.find(p=>p.slug===slug) ?? products[0]; const [size,setSize]=useState("M"); const [qty,setQty]=useState(1); const [message,setMessage]=useState("");
+ const product=products.find(p=>p.slug===slug); const [size,setSize]=useState("M"); const [qty,setQty]=useState(1); const [message,setMessage]=useState("");
+ if (!product) return <InfoPage title="Piece not found" eyebrow="Oh, stitch"><p>This piece has wandered off. Browse the collection to find another favourite.</p></InfoPage>;
  const add=()=>{const cart=readLocal<CartLine[]>("vastra-cart",[]); const existing=cart.find(l=>l.slug===product.slug&&l.size===size); const next=existing?cart.map(l=>l===existing?{...l,quantity:l.quantity+qty}:l):[...cart,{...product,quantity:qty,size}]; window.localStorage.setItem("vastra-cart",JSON.stringify(next)); setMessage("Added to your bag"); window.dispatchEvent(new Event("storage"));};
  return <StoreShell><main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14"><div className="grid grid-cols-2 gap-2"><img src={product.image} alt={product.name} className="col-span-2 w-full object-cover"/><img src={product.image} alt="Back detail" className="w-full object-cover"/><img src={product.image} alt="Textile detail" className="w-full object-cover"/></div><div className="lg:sticky lg:top-28 lg:self-start"><p className="text-[10px] font-semibold uppercase text-primary">{product.category}</p><h1 className="mt-2 font-display text-4xl">{product.name}</h1><p className="mt-3 text-lg">{money(product.price)}</p><p className="mt-2 text-xs text-muted-foreground">Inclusive of all taxes</p><div className="mt-8 flex items-center justify-between"><span className="text-xs font-semibold uppercase">Choose size</span><Link to="/size-guide" className="text-xs underline">Size guide</Link></div><div className="mt-3 grid grid-cols-5 gap-2">{["XS","S","M","L","XL"].map(s=><Button key={s} variant={size===s?"default":"outline"} onClick={()=>setSize(s)}>{s}</Button>)}</div><div className="mt-6 flex gap-3"><div className="flex h-12 items-center border border-border"><Button variant="ghost" size="icon" onClick={()=>setQty(Math.max(1,qty-1))}><Minus/></Button><span className="w-8 text-center text-sm">{qty}</span><Button variant="ghost" size="icon" onClick={()=>setQty(qty+1)}><Plus/></Button></div><Button onClick={add} className="h-12 flex-1 uppercase">Add to bag</Button></div>{message&&<p className="mt-3 text-center text-xs font-semibold text-primary">{message}</p>}<p className="mt-8 text-sm leading-7 text-muted-foreground">A soft, easy drape with craft in every thread. Made in small batches by artisan partners and finished by hand.</p>{["Details & care","Delivery & returns","Our craft promise"].map(x=><div key={x} className="flex items-center justify-between border-b border-border py-5 text-sm font-semibold">{x}<ChevronDown className="h-4 w-4"/></div>)}</div></main><ProductSection title="Complete the look" eyebrow="You may also love" items={products.filter(p=>p.slug!==product.slug).slice(0,4)}/></StoreShell>
 }
