@@ -1,0 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { InfoPage } from "@/components/storefront";
+export const Route = createFileRoute("/size-guide")({ head: () => ({ meta: [{ title: "Size Guide — Vastraa" }, { name: "description", content: "Find your comfortable Vastraa fit." }, { property: "og:title", content: "Size Guide — Vastraa" }, { property: "og:description", content: "Find your comfortable Vastraa fit." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: SizeGuide });
+function SizeGuide(){return <InfoPage title="Find your fit" eyebrow="Size guide"><p>Our clothes are made for ease. XS fits bust 32–34 in, S 34–36 in, M 36–38 in, L 38–40 in and XL 40–43 in.</p><h2>Between sizes?</h2><p>Choose the larger size for a relaxed fit. Sarees are free size; blouse sizing is shown on each product.</p></InfoPage>}

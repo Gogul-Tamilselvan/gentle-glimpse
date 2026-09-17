@@ -1,0 +1,6 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { StoreShell, ProductCard } from "@/components/storefront";
+import { products } from "@/lib/store-data";
+import { useEffect, useState } from "react";
+export const Route = createFileRoute("/wishlist")({ head: () => ({ meta: [{ title: "Wishlist — Vastraa" }, { name: "description", content: "Your saved Vastraa favourites." }, { property: "og:title", content: "Wishlist — Vastraa" }, { property: "og:description", content: "Your saved Vastraa favourites." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Wishlist });
+function Wishlist(){ const [saved,setSaved]=useState<string[]>([]); useEffect(()=>{try{setSaved(JSON.parse(window.localStorage.getItem("vastra-wishlist")??"[]") as string[])}catch{setSaved([])}},[]); const items=products.filter(p=>saved.includes(p.slug)); return <StoreShell><main className="mx-auto max-w-7xl px-4 py-14 sm:px-6"><h1 className="font-display text-5xl">Your wishlist</h1>{items.length?<div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">{items.map(p=><ProductCard key={p.slug} product={p}/>)}</div>:<p className="mt-8 text-muted-foreground">No favourites yet. Tap the heart on anything that makes yours skip a beat.</p>}</main></StoreShell>; }
