@@ -9,6 +9,6 @@
 - [x] Add the earlier generated fashion images as purchasable products
 - [x] Add four close-up blouse images as purchasable products
 - [x] Feature the new close-up blouse products on the homepage
-- [ ] Create five saree and five close-up blouse images
-- [ ] Add all ten images as purchasable products and feature them on the homepage
-- [ ] Verify the new products on desktop and mobile
+- [x] Create five saree and five close-up blouse images
+- [x] Add all ten images as purchasable products and feature them on the homepage
+- [x] Verify the new products on desktop and mobile
