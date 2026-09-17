@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, UserRound, X, ArrowRight, ChevronDown, Minus, Plus, Grid2X2, Rows3 } from "lucide-react";
+import { Heart, Menu, Search, ShoppingCart, UserRound, X, ArrowRight, ChevronDown, Minus, Plus, Grid2X2, Rows3, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { products, money, type Product } from "@/lib/store-data";
@@ -47,7 +47,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
   const total = cart.reduce((sum, line) => sum + line.price * line.quantity, 0);
   const remove = (slug: string) => setCart((lines) => lines.filter((line) => line.slug !== slug));
   const submitSearch = (event: FormEvent) => { event.preventDefault(); setSearching(false); navigate({ to: "/collections", search: { q: query } }); };
-  return <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-foreground md:pb-0">
     {offer && <div className="relative bg-primary px-10 py-2 text-center text-[11px] font-semibold text-primary-foreground sm:text-xs">FREE SHIPPING ACROSS INDIA ON ORDERS ABOVE ₹1,999 <Button aria-label="Dismiss offer" variant="ghost" size="icon" onClick={() => setOffer(false)} className="absolute right-2 top-1/2 h-7 w-7 -translate-y-1/2 text-primary-foreground hover:bg-primary-foreground/15"><X /></Button></div>}
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:h-20 sm:px-6">
@@ -74,6 +74,23 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       </div>
       <div className="border-t border-footer-muted/30 px-5 py-5 text-center text-[10px] uppercase text-footer-muted">© 2026 Vastraa · Made with patience in India</div>
     </footer>
+    <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 grid h-[calc(4.5rem+env(safe-area-inset-bottom))] grid-cols-5 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_oklch(0_0_0/0.08)] md:hidden">
+      <Button asChild variant="ghost" className="h-[4.5rem] min-w-0 flex-col gap-1 px-1 py-2 font-normal">
+        <Link to="/account"><UserRound className="h-5 w-5"/><span className="text-[10px]">Login</span></Link>
+      </Button>
+      <Button variant="ghost" onClick={() => setMenu(true)} className="h-[4.5rem] min-w-0 flex-col gap-1 px-1 py-2 font-normal">
+        <Grid2X2 className="h-5 w-5"/><span className="text-[10px]">Categories</span>
+      </Button>
+      <Button variant="ghost" aria-label="Search" onClick={() => setSearching(true)} className="relative h-[4.5rem] min-w-0 flex-col gap-1 px-1 pb-2 pt-10 font-normal">
+        <span className="absolute -top-5 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg"><Search className="h-5 w-5"/></span><span className="text-[10px]">Search</span>
+      </Button>
+      <Button asChild variant="ghost" className="h-[4.5rem] min-w-0 flex-col gap-1 px-1 py-2 font-normal">
+        <Link to="/collections" search={{ q: "" }}><Sparkles className="h-5 w-5"/><span className="text-[10px]">New Arrivals</span></Link>
+      </Button>
+      <Button variant="ghost" aria-label={`Cart with ${count} items`} onClick={() => setCartOpen(true)} className="relative h-[4.5rem] min-w-0 flex-col gap-1 px-1 py-2 font-normal">
+        <span className="relative"><ShoppingCart className="h-5 w-5"/>{count > 0 && <span className="absolute -right-3 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] text-primary-foreground">{count}</span>}</span><span className="text-[10px]">Cart</span>
+      </Button>
+    </nav>
     {menu && <Overlay onClose={() => setMenu(false)} side="left"><div className="flex flex-col gap-5 p-6 pt-16 font-display text-3xl"><Link to="/collections" search={{ q: "" }} onClick={() => setMenu(false)}>New in</Link><Link to="/collections" search={{ q: "Sarees" }} onClick={() => setMenu(false)}>Sarees</Link><Link to="/collections" search={{ q: "Co-ords" }} onClick={() => setMenu(false)}>Co-ords</Link><Link to="/about" onClick={() => setMenu(false)}>Our story</Link></div></Overlay>}
     {searching && <div className="fixed inset-x-0 top-0 z-50 bg-background p-5 shadow-lg"><form onSubmit={submitSearch} className="mx-auto flex max-w-4xl items-center gap-3"><Search className="shrink-0"/><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search sarees, colours, moods…" className="min-w-0 flex-1 bg-transparent py-3 font-display text-xl outline-none"/><Button type="button" variant="ghost" size="icon" aria-label="Close search" onClick={() => setSearching(false)}><X /></Button></form>{query && <div className="mx-auto max-w-4xl border-t border-border py-3 text-sm">{products.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0,3).map(p => <Link key={p.slug} to="/product/$slug" params={{slug:p.slug}} className="block py-2">{p.name}</Link>)}</div>}</div>}
     {cartOpen && <Overlay onClose={() => setCartOpen(false)} side="right"><div className="flex h-full flex-col"><div className="flex items-center justify-between border-b border-border p-5"><h2 className="font-display text-2xl">Your bag ({count})</h2><Button variant="ghost" size="icon" aria-label="Close cart" onClick={() => setCartOpen(false)}><X /></Button></div><div className="flex-1 overflow-y-auto p-5">{cart.length === 0 ? <div className="grid h-64 place-items-center text-center"><div><ShoppingBag className="mx-auto mb-3 text-muted-foreground"/><p>Your bag is waiting for something lovely.</p></div></div> : cart.map(line => <div key={line.slug} className="grid grid-cols-[80px_1fr_auto] gap-3 border-b border-border py-4"><img src={line.image} alt="" className="aspect-[3/4] w-20 object-cover"/><div><p className="text-sm font-semibold">{line.name}</p><p className="mt-1 text-xs text-muted-foreground">Size {line.size} · Qty {line.quantity}</p><p className="mt-2 text-sm">{money(line.price * line.quantity)}</p></div><Button variant="ghost" size="icon" aria-label="Remove item" onClick={() => remove(line.slug)}><X /></Button></div>)}</div><div className="border-t border-border p-5"><div className="mb-4 flex justify-between font-semibold"><span>Subtotal</span><span>{money(total)}</span></div><Button className="h-12 w-full uppercase">Checkout</Button></div></div></Overlay>}
