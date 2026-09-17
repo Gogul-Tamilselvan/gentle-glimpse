@@ -7,3 +7,5 @@
 - [x] Restyle the storefront in a black-and-white Jost design system
 - [x] Verify the refreshed storefront on desktop and mobile
 - [x] Add the earlier generated fashion images as purchasable products
+- [x] Add four close-up blouse images as purchasable products
+- [x] Feature the new close-up blouse products on the homepage

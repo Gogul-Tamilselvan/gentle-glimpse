@@ -8,6 +8,10 @@ import berrySareeImage from "@/assets/vastra-product-1.jpg";
 import tealSareeImage from "@/assets/vastra-product-2.jpg";
 import mustardSetImage from "@/assets/vastra-product-3.jpg";
 import floralSareeImage from "@/assets/vastra-product-4.jpg";
+import rubyBlouseImage from "@/assets/blouse-ruby-zardozi.jpg";
+import emeraldBlouseImage from "@/assets/blouse-emerald-tieback.jpg";
+import ivoryBlouseImage from "@/assets/blouse-ivory-blockprint.jpg";
+import cobaltBlouseImage from "@/assets/blouse-cobalt-silk.jpg";
 
 export type Product = {
   slug: string;
@@ -33,6 +37,10 @@ export const products: Product[] = [
   { slug: "neel-handloom-saree", name: "Neel Handloom Saree", category: "Sarees", fabric: "Handloom cotton", color: "Teal", price: 3490, image: tealSareeImage },
   { slug: "haldi-day-set", name: "Haldi Day Set", category: "Co-ords", fabric: "Cotton", color: "Mustard", price: 3190, image: mustardSetImage, badge: "Limited" },
   { slug: "champa-garden-saree", name: "Champa Garden Saree", category: "Sarees", fabric: "Linen", color: "Ivory", price: 4190, image: floralSareeImage },
+  { slug: "laal-zardozi-blouse", name: "Laal Zardozi Blouse", category: "Blouses", fabric: "Raw silk", color: "Ruby", price: 3490, image: rubyBlouseImage, badge: "New" },
+  { slug: "hariyali-tieback-blouse", name: "Hariyali Tie-back Blouse", category: "Blouses", fabric: "Handwoven silk", color: "Emerald", price: 2990, image: emeraldBlouseImage },
+  { slug: "kaali-phool-blouse", name: "Kaali Phool Blouse", category: "Blouses", fabric: "Cotton silk", color: "Ivory", price: 2490, image: ivoryBlouseImage, badge: "New" },
+  { slug: "neel-asymmetric-blouse", name: "Neel Asymmetric Blouse", category: "Blouses", fabric: "Silk", color: "Cobalt", price: 3190, image: cobaltBlouseImage },
 ];
 
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
