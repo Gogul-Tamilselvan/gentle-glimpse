@@ -4,6 +4,10 @@ import festiveImage from "@/assets/category-festive.png";
 import readyToWearImage from "@/assets/category-ready-to-wear.png";
 import blousesImage from "@/assets/category-blouses.png";
 import homeImage from "@/assets/category-home.png";
+import berrySareeImage from "@/assets/vastra-product-1.jpg";
+import tealSareeImage from "@/assets/vastra-product-2.jpg";
+import mustardSetImage from "@/assets/vastra-product-3.jpg";
+import floralSareeImage from "@/assets/vastra-product-4.jpg";
 
 export type Product = {
   slug: string;
@@ -25,6 +29,10 @@ export const products: Product[] = [
   { slug: "baadal-drape-dress", name: "Baadal Drape Dress", category: "Ready to wear", fabric: "Cotton", color: "Indigo", price: 2990, image: readyToWearImage },
   { slug: "noor-linen-set", name: "Noor Linen Set", category: "Co-ords", fabric: "Linen", color: "Natural", price: 3190, image: coordsImage, badge: "Limited" },
   { slug: "champa-handloom-saree", name: "Champa Handloom Saree", category: "Sarees", fabric: "Silk", color: "Indigo", price: 4190, image: sareesImage },
+  { slug: "rooh-banarasi-saree", name: "Rooh Banarasi Saree", category: "Sarees", fabric: "Banarasi silk", color: "Berry", price: 6290, image: berrySareeImage, badge: "Bestseller" },
+  { slug: "neel-handloom-saree", name: "Neel Handloom Saree", category: "Sarees", fabric: "Handloom cotton", color: "Teal", price: 3490, image: tealSareeImage },
+  { slug: "haldi-day-set", name: "Haldi Day Set", category: "Co-ords", fabric: "Cotton", color: "Mustard", price: 3190, image: mustardSetImage, badge: "Limited" },
+  { slug: "champa-garden-saree", name: "Champa Garden Saree", category: "Sarees", fabric: "Linen", color: "Ivory", price: 4190, image: floralSareeImage },
 ];
 
 export const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
