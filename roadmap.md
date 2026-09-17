@@ -3,6 +3,6 @@
 - [x] Add locally functional search, wishlist, filters, product options, and cart
 - [x] Create homepage, collection, product, and information pages
 - [x] Verify desktop and mobile presentation
-- [ ] Generate original editorial imagery for every shopping category
-- [ ] Restyle the storefront in a black-and-white Jost design system
-- [ ] Verify the refreshed storefront on desktop and mobile
+- [x] Generate original editorial imagery for every shopping category
+- [x] Restyle the storefront in a black-and-white Jost design system
+- [x] Verify the refreshed storefront on desktop and mobile
