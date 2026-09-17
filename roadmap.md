@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Build standalone coded storefront, without Shopify
-- [ ] Add locally functional search, wishlist, filters, product options, and cart
-- [ ] Create homepage, collection, product, and information pages
-- [ ] Verify desktop and mobile presentation
+- [x] Build standalone coded storefront, without Shopify
+- [x] Add locally functional search, wishlist, filters, product options, and cart
+- [x] Create homepage, collection, product, and information pages
+- [x] Verify desktop and mobile presentation
