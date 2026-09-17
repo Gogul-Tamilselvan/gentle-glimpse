@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingCart, UserRound, X, ArrowRight, ChevronDown, Minus, Plus, Grid2X2, Rows3, Sparkles } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, ShoppingCart, UserRound, X, ArrowRight, ChevronDown, Minus, Plus, Grid2X2, Rows3, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { products, money, type Product } from "@/lib/store-data";
